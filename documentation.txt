@@ -1,0 +1,123 @@
+2: Log in
+POST: /api/auth/login-signup
+const { email, phone, password } = req.body;
+
+3: OTP verify
+POST: /api/auth/verify-otp
+const { email, phone, otp } = req.body;
+
+4: Dashboard
+GET: /api/dashboard/products
+const { query } = req.query;
+
+GET: /api/dashboard/deals
+
+POST: /api/dashboard/deals/buy
+const { dealId } = req.body;
+
+GET: /api/dashboard/technicians
+
+GET: /api/dashboard/services
+
+POST: /api/dashboard/add-deal
+const { name, description, price } = req.body;
+const image = req.file.path;
+
+POST: /api/dashboard/add-technician
+const { name, status } = req.body;
+
+5: Notification
+GET: /api/notification/
+const { date } = req.query;
+
+PATCH: /api/notification/:id/action
+const { action } = req.body;
+
+DELETE: /api/notification/delete/:id
+
+POST: /api/notification/add-notification
+const { serviceName, clientName, date, time, status } = req.body;
+
+PUT: /api/notification/update-notification/:id
+const { serviceName, clientName, date, time, status } = req.body;
+
+6,7: Add/edit product details
+POST: /api/add-edit-product-details/add
+const { brand, category, name, color, quantity, warrantyPeriod, price, material } = req.body;
+const image = req.file.path;
+
+PUT: /api/add-edit-product-details/edit/:id
+const { brand, category, name, color, quantity, warrantyPeriod, price, material } = req.body;
+const image = req.file ? req.file.path : undefined;
+
+GET: /api/add-edit-product-details/
+
+GET: /api/add-edit-product-details/:id
+
+9: Admin Profile
+POST: /api/auth/signout
+
+10: Order Summary 
+GET: /api/orders/
+
+GET: /api/orders/:id/status
+
+11: Technicians Analytics
+GET: /api/technicians/
+const { date, technicianName, serviceType } = req.query;
+
+12: Customer Feedback 
+GET: /api/reports/:id/feedback
+
+13: Technician monitoring screen
+GET: /api/technician-monitoring-screen/stats
+
+GET: /api/technician-monitoring-screen/active-tasks
+
+POST: /api/technician-monitoring-screen/create
+const { technician, name, status, workAddress, distance } = req.body;
+
+PUT: /api/technician-monitoring-screen/update/:taskId
+const { status, workAddress, distance } = req.body;
+
+14: Technician tracking
+GET: /api/technician-tracking/:serviceId
+
+PUT: /api/technician-tracking/update-service-status/:serviceId
+const { progress } = req.body;
+
+15: AMC screen 1
+GET: /api/amc-screen-1/search
+const { name } = req.query;
+
+GET: /api/amc-screen-1/
+
+16: AMC screen 2
+POST: /api/amc-screen-2/add
+const { name, phone, email, address, amcPlan, startDate, endDate, paymentStatus } = req.body;
+
+PUT: /api/amc-screen-2/update/:customerId
+const { name, phone, email, address, amcPlan, startDate, endDate, paymentStatus } = req.body;
+
+18: Slot Selection
+POST: /api/slot-selection/add
+const { technicianId, customerId, serviceId, date, time } = req.body;
+
+PUT: /api/slot-selection/update/:id
+const { date, time, status, technicianId } = req.body;
+
+GET: /api/slot-selection/
+
+DELETE: /api/slot-selection/delete/:id
+
+19: Product search
+POST: /api/product-search/search
+const { query, serviceEngineerId } = req.body;
+
+GET: /api/product-search/recent-searches/:serviceEngineerId
+
+20: Account
+GET: /api/account/:id
+
+POST: /api/account/language-preference/:id
+const { language } = req.body;
